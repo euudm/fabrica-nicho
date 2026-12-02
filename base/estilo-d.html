@@ -275,6 +275,29 @@ section{padding:0 0 72px;position:relative;color:var(--texto)}
 .plano li{padding:9px 0;border-bottom:1px solid var(--linha)}
 .planos-rod{margin-top:24px;color:var(--suave);max-width:70ch}
 
+/* catálogo (opcional, CONFIG.catalogo): abas por categoria + grade de peças com código e botão de pedir */
+.cat-abas{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 24px;padding:0 20px 4px;scrollbar-width:none}
+.cat-abas::-webkit-scrollbar{display:none}
+.cat-aba{flex:none;min-height:48px;padding:0 16px;border:1.5px solid var(--linha);border-radius:2px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .1s}
+.cat-aba:active{transform:scale(.97)}
+.cat-aba small{font-weight:600;opacity:.6;margin-left:6px}
+.cat-aba[aria-pressed="true"]{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
+.cat-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+.cat-item{display:flex;flex-direction:column;min-width:0}
+.cat-item[hidden]{display:none}
+.cat-foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:var(--ph);cursor:zoom-in}
+.cat-foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+@media (hover:hover){.cat-item:hover .cat-foto img{transform:scale(1.05)}}
+.cat-cod{position:absolute;left:8px;top:8px;background:var(--fundo);color:var(--tinta);font-weight:700;font-size:.78rem;letter-spacing:.08em;padding:3px 7px}
+.cat-bd{display:flex;flex-direction:column;gap:4px;padding-top:12px;flex:1}
+.cat-bd h3{font-size:1.5rem;line-height:.95}
+.cat-desc{color:var(--suave);font-size:.95rem;line-height:1.35}
+.cat-preco{font-weight:700;font-size:1.05rem;margin-top:auto;padding-top:6px}
+.cat-btn{min-height:48px;padding:0 10px;font-size:.95rem;margin-top:8px;width:100%}
+.cat-rod{margin-top:32px;color:var(--suave);max-width:70ch}
+.sem-duo .duo img{filter:none;mix-blend-mode:normal}
+.sem-duo .duo::after{opacity:.4}
+
 .gal figure{aspect-ratio:4/5;border-radius:2px;overflow:hidden;cursor:zoom-in}
 .gal figure img{width:100%;height:100%;object-fit:cover}
 
@@ -334,6 +357,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
 @media (min-width:700px){
   .trilho>*{flex-basis:46%}
   .planos{grid-template-columns:repeat(3,1fr)}
+  .cat-grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
   .prof{grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start;padding:28px}
 }
 @media (min-width:980px){
@@ -356,6 +380,8 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   .hero-role{display:block;position:absolute;right:40px;bottom:40px;transform-origin:bottom right;transform:rotate(90deg) translateX(100%);font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.4em;font-size:.85rem;color:rgba(255,255,255,.55)}
   .trilho{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0;gap:24px}
   .cont{grid-template-columns:1fr 1fr;gap:48px}
+  .cat-grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
+  .cat-abas{margin:0 0 32px;padding:0;flex-wrap:wrap;overflow:visible}
   .mapa{height:100%;min-height:340px}
   .mf-grid{grid-template-columns:1.3fr 1fr;gap:64px;align-items:center}
   .mf-texto{font-size:clamp(2rem,2.7vw,2.9rem)}
@@ -412,6 +438,16 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   </section>
 
   <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa"></div></div>
+
+  <section class="s-claro etapa" id="catalogo">
+    <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
+    <div class="wrap">
+      <h2 class="rv tit" id="cat-titulo"></h2><p class="intro rv" id="cat-texto"></p><p class="aviso rv" id="cat-aviso"></p>
+      <div class="cat-abas rv" id="cat-abas" role="group"></div>
+      <div class="cat-grade rv" id="cat-grade"></div>
+      <p class="cat-rod" id="cat-rod"></p>
+    </div>
+  </section>
 
   <section class="s-escuro etapa" id="espaco">
     <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
@@ -513,6 +549,11 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   const r = document.documentElement.style;
   r.setProperty("--cor", C.cor); r.setProperty("--cor-clara", C.corClara); r.setProperty("--fundo", C.fundo); r.setProperty("--tinta", C.tinta);
   if (C.corTexto) { r.setProperty("--cor-txt", C.corTexto); r.setProperty("--destaque", C.tinta); document.documentElement.classList.add("cor-txt-escuro"); }
+  /* duotone: false mantém as fotos coloridas nas seções escuras (nicho em que a cor é o produto, ex.: floricultura) */
+  if (C.duotone === false) document.documentElement.classList.add("sem-duo");
+  /* catálogo é opcional: sem ele a seção some e o site fica igual aos de antes */
+  const CAT = C.catalogo;
+  if (!CAT) $("catalogo").remove();
 
   /* ---------- jornada de cor: uma etapa por seção (hero + 5) ---------- */
   const hex = h => { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -524,16 +565,17 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     jiu: [["Faixa branca", "#efe9de", "#efe9de", 0], ["Faixa azul", "#1d4fbf", "#5b8cff", 1], ["Faixa roxa", "#5d2a91", "#b285f0", 2], ["Faixa marrom", "#5e3a1f", "#d39a62", 3], ["Faixa preta", "#121010", "#e0453a", 4], ["Faixa preta", "#121010", "#e0453a", 4]],
     karate: [["Faixa branca", "#efe9de", "#efe9de", 0], ["Faixa amarela", "#d9a400", "#f2c230", 0], ["Faixa laranja", "#d9640f", "#f08a24", 0], ["Faixa verde", "#1f7a3a", "#4fbf6c", 0], ["Faixa marrom", "#5e3a1f", "#d39a62", 0], ["Faixa preta", "#121010", "#e0453a", 1]]
   };
-  const titulos = [C.nome, C.galeria.titulo, C.modalidades.titulo, C.planos.titulo, C.professor.titulo, C.contato.titulo];
+  const etapas = [...document.querySelectorAll(".etapa")];
+  const tituloDe = { topo: C.nome, catalogo: CAT && CAT.titulo, espaco: C.galeria.titulo, horarios: C.modalidades.titulo, planos: C.planos.titulo, professor: C.professor.titulo, contato: C.contato.titulo };
   let tipo = C.jornada;
   if (!tipo) { const n = (C.nicho + " " + C.complemento).toLowerCase(); tipo = /jiu/.test(n) ? "jiu" : /karat/.test(n) ? "karate" : "marca"; }
   let J = Array.isArray(tipo) ? tipo.map(e => [e.nome, e.tecido, e.acento || e.tecido, e.graus || 0]) : PRESETS[tipo];
   if (!J) {
     const cl = C.corClara, base = lum(C.cor) > .35 ? mix(C.cor, "#000", .35) : C.cor;
-    J = [["", "#efe9de", "#efe9de", 0], ["", base, cl, 0], ["", mix(base, cl, .3), mix(cl, "#fff", .25), 0], ["", base, cl, 0], ["", mix(base, "#000", .3), mix(cl, "#fff", .4), 0], ["", base, cl, 0]];
-    J = J.map((e, i) => [titulos[i], e[1], e[2], 0]);
+    const pad = [["", "#efe9de", "#efe9de", 0], ["", base, cl, 0], ["", mix(base, cl, .3), mix(cl, "#fff", .25), 0], ["", base, cl, 0], ["", mix(base, "#000", .3), mix(cl, "#fff", .4), 0], ["", base, cl, 0]];
+    /* uma etapa por seção que existe (com catálogo são 7): o hero usa a 1ª, as outras repetem o ciclo 1 a 5 */
+    J = etapas.map((el, i) => { const e = pad[i === 0 ? 0 : ((i - 1) % 5) + 1]; return [tituloDe[el.id] || "", e[1], e[2], 0]; });
   }
-  const etapas = [...document.querySelectorAll(".etapa")];
   const fundoDe = el => {
     const m = getComputedStyle(el).backgroundColor.match(/\d+/g);
     return m ? toHex(m.slice(0, 3).map(Number)) : "#141110";
@@ -648,6 +690,34 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   /* semFiltro: foto que não pode virar duotone (ex.: arte com texto, como os cards do Systema Araújo) */
   $("g-lista").innerHTML = G.fotos.map((fo, i) => `<figure class="${fo.img && !fo.semFiltro ? "duo" : ""}" data-i="${i}">${foto(fo.img, fo.legenda, 800, 1000)}</figure>`).join("");
 
+  /* catálogo: cada peça tem código e um botão que já abre o WhatsApp com o nome e o código dela */
+  let CAT_ITENS = [];
+  const mostraCat = ci => {
+    $("cat-abas").querySelectorAll(".cat-aba").forEach(b => b.setAttribute("aria-pressed", +b.dataset.c === ci));
+    const vis = [];
+    $("cat-grade").querySelectorAll(".cat-item").forEach(el => { const on = +el.dataset.c === ci; el.hidden = !on; if (on) vis.push(el); });
+    if (window.gsap && document.documentElement.classList.contains("anima")) {
+      gsap.fromTo(vis, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, stagger: .06, ease: "power3.out", overwrite: true });
+      ScrollTrigger.refresh();
+    }
+  };
+  if (CAT) {
+    $("cat-titulo").textContent = CAT.titulo;
+    if (CAT.texto) $("cat-texto").textContent = CAT.texto; else $("cat-texto").remove();
+    if (CAT.aviso) $("cat-aviso").textContent = CAT.aviso; else $("cat-aviso").remove();
+    if (CAT.rodape) $("cat-rod").textContent = CAT.rodape; else $("cat-rod").remove();
+    $("cat-abas").setAttribute("aria-label", CAT.titulo);
+    const molde = CAT.mensagem || "Olá, vim pelo site e quero o {item} (código {codigo}).";
+    const pedido = it => C.whatsappLink || `https://wa.me/55${num(C.whatsapp)}?text=${encodeURIComponent(molde.replace(/\{item\}/g, it.nome).replace(/\{codigo\}/g, it.codigo || "").replace(/\{preco\}/g, it.preco || "").replace(/\{nome\}/g, C.nome))}`;
+    CAT_ITENS = CAT.categorias.flatMap((c, ci) => c.itens.map(it => ({ ...it, ci })));
+    $("cat-abas").innerHTML = CAT.categorias.map((c, ci) => `<button class="cat-aba" data-c="${ci}" aria-pressed="${ci === 0}">${esc(c.nome)}<small>${c.itens.length}</small></button>`).join("");
+    $("cat-grade").innerHTML = CAT_ITENS.map((it, k) => `<article class="cat-item" data-c="${it.ci}"${it.ci ? " hidden" : ""}>
+      <figure class="cat-foto" data-k="${k}">${it.img ? img(it.img, it.nome, 800, 1000, false, "(min-width:980px) 25vw, (min-width:700px) 33vw, 50vw") : ph(it.nome)}${it.codigo ? `<span class="cat-cod">${esc(it.codigo)}</span>` : ""}</figure>
+      <div class="cat-bd"><h3>${esc(it.nome)}</h3>${it.desc ? `<p class="cat-desc">${esc(it.desc)}</p>` : ""}<div class="cat-preco">${esc(it.preco || "")}</div>
+      <a class="btn cat-btn" href="${pedido(it)}" target="_blank" rel="noopener"><svg data-i="wa"></svg><span>${esc(CAT.botao || "Pedir este")}</span></a></div></article>`).join("");
+    $("cat-abas").addEventListener("click", e => { const b = e.target.closest(".cat-aba"); if (b) mostraCat(+b.dataset.c); });
+  }
+
   const M = C.modalidades;
   /* textos de apoio que mudam por nicho (opcionais): dica do carrossel e rótulo dos chips do hero */
   if (M.dica) $("m-dica").textContent = M.dica;
@@ -713,7 +783,9 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
 
   const lb = $("lb"), lbc = $("lb-c");
   let lenis = null;
-  const abreFoto = i => { const g = G.fotos[i]; lbc.innerHTML = g.img ? img(g.img, g.legenda, 1200, 1500, true, "100vw") : ph(g.legenda); $("lb-leg").textContent = g.legenda; lb.classList.add("on"); document.body.style.overflow = "hidden"; lenis && lenis.stop(); };
+  const abreFoto = i => abreObj(G.fotos[i]);
+  if (CAT) $("cat-grade").addEventListener("click", e => { const f = e.target.closest(".cat-foto"); if (!f) return; const it = CAT_ITENS[+f.dataset.k]; abreObj({ img: it.img, legenda: `${it.codigo ? it.codigo + ", " : ""}${it.nome}${it.preco ? ", " + it.preco : ""}` }); });
+  const abreObj = g => { lbc.innerHTML = g.img ? img(g.img, g.legenda, 1200, 1500, true, "100vw") : ph(g.legenda); $("lb-leg").textContent = g.legenda; lb.classList.add("on"); document.body.style.overflow = "hidden"; lenis && lenis.stop(); };
   const fechaFoto = () => { lb.classList.remove("on"); lbc.style.transform = ""; lbc.style.opacity = ""; document.body.style.overflow = ""; lenis && lenis.start(); };
   $("g-lista").addEventListener("click", e => { const fig = e.target.closest("figure"); if (fig) abreFoto(+fig.dataset.i); });
   $("lb-x").onclick = fechaFoto;
