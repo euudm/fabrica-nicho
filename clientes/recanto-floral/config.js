@@ -12,12 +12,11 @@
   endereco: "Rua de exemplo, 100, Centro",
   pontoReferencia: "",
   mapsEmbed: "https://www.google.com/maps?q=S%C3%A3o+Paulo+SP&z=12&output=embed",
-  cor: "#E3A21A",            /* amarelo do miolo da margarida do logo */
-  corClara: "#F5C84C",       /* amarelo claro: destaque em fundo escuro */
-  corTexto: "#141110",       /* marca clara: texto escuro nos botões */
-  fundo: "#F7F3E6",          /* creme */
+  cor: "#4E8A2A",            /* verde-folha, puxado do verde das letras do logo */
+  corClara: "#B9DC8C",       /* verde claro: destaque em fundo escuro */
+  fundo: "#F5F4EA",          /* creme */
   tinta: "#1B1A14",
-  marca: { linha1: "RECANTO", linha2: "FLORAL", preenchimento: "#E3A21A", contorno: "#FFF6DC", noHero: true },
+  marca: { linha1: "RECANTO", linha2: "FLORAL", preenchimento: "#6FAE3A", contorno: "#FFF6DC", noHero: true },
   duotone: false,
   mensagemWhatsApp: "Olá, vim pelo site da {nome} e quero fazer um pedido.",
   menu: [["#catalogo", "Catálogo"], ["#horarios", "Entrega"], ["#planos", "Cestas"], ["#professor", "A florista"], ["#contato", "Onde fica"]],
