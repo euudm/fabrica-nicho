@@ -295,6 +295,98 @@ section{padding:0 0 72px;position:relative;color:var(--texto)}
 .cat-preco{font-weight:700;font-size:1.05rem;margin-top:auto;padding-top:6px}
 .cat-btn{min-height:48px;padding:0 10px;font-size:.95rem;margin-top:8px;width:100%}
 .cat-rod{margin-top:32px;color:var(--suave);max-width:70ch}
+/* chamada do quiz dentro do catálogo (opcional, CONFIG.quiz) */
+.qz-chama{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 28px;padding:16px 18px;border:1.5px dashed var(--linha);border-radius:2px}
+.qz-chama p{font-weight:700;max-width:40ch}
+.qz-chama .btn{min-height:48px}
+/* monte seu horário (opcional, CONFIG.catalogo.carrinho): botão vira "adicionar" e a sacola soma tudo */
+.cat-add{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.cat-add[aria-pressed="true"]{background:var(--cor);border-color:var(--cor);color:var(--cor-txt)}
+.cat-item.no-horario .cat-foto{box-shadow:0 0 0 3px var(--cor)}
+.cat-tempo{color:var(--suave);font-size:.88rem;font-weight:600}
+.sacola{position:fixed;left:0;right:0;bottom:var(--barra);z-index:49;background:var(--tinta);color:var(--fundo);padding:12px 20px;display:flex;align-items:center;gap:12px;transform:translateY(130%);transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.sacola.on{transform:none}
+.sacola .sc-info{flex:1;min-width:0;line-height:1.25}
+.sacola .sc-info b{display:block;font-size:1rem}
+.sacola .sc-info>span{font-size:.88rem;opacity:.8;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sacola .btn{min-height:48px;padding:0 16px;flex:none;background:#1F8F4E;border-color:#1F8F4E;color:#fff}
+.sacola .sc-x{width:40px;height:48px;font-size:26px;flex:none;color:inherit;opacity:.7}
+.sacola .sc-num{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-right:6px;background:var(--cor-clara);color:#141110;font-weight:700;font-size:.85rem;border-radius:2px}
+.sacola.pulo .sc-num{animation:pulo .4s}
+@keyframes pulo{40%{transform:scale(1.35)}}
+
+/* provador de esmalte (opcional, CONFIG.provador): foto real com as unhas neutras, a cor pinta por cima em multiply */
+.pv{display:grid;gap:24px}
+.pv-foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#ddd;isolation:isolate;max-width:520px;width:100%}
+.pv-foto>*{position:absolute;inset:0;width:100%;height:100%}
+.pv-foto img{object-fit:cover}
+.pv-tinta{-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;mix-blend-mode:multiply;transition:clip-path .65s cubic-bezier(.65,0,.35,1)}
+.pv-tinta.entra{clip-path:inset(0 100% 0 0)}
+.pv-glit{-webkit-mask-size:cover;mask-size:cover;mix-blend-mode:screen;opacity:0;transition:opacity .4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:90px 90px}
+.pv.glitter .pv-glit{opacity:.9}
+.pv-glit{z-index:3}
+.pv-brilho{pointer-events:none;z-index:4}
+.pv-nome{font-family:var(--cond);font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:.95;margin-bottom:4px}
+.pv-sub{color:var(--suave);margin-bottom:18px}
+.pv-cores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.pv-cor{aspect-ratio:1;border-radius:2px;border:2px solid var(--linha);position:relative;transition:transform .15s}
+.pv-cor:active{transform:scale(.94)}
+.pv-cor[aria-pressed="true"]{outline:3px solid var(--texto);outline-offset:3px}
+.pv-acab{display:flex;gap:8px;margin-bottom:22px}
+.pv-acab button{min-height:48px;padding:0 16px;border:1.5px solid var(--linha);border-radius:2px;font-weight:700}
+.pv-acab button[aria-pressed="true"]{background:var(--texto);color:var(--cor);border-color:var(--texto)}
+.cor-txt-escuro .pv-acab button[aria-pressed="true"]{color:var(--fundo)}
+.pv .btn{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
+
+/* antes e depois (opcional, CONFIG.antesDepois): barra que a pessoa arrasta */
+.ad-abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ad-abas button{min-height:48px;padding:0 16px;border:1.5px solid var(--linha);border-radius:2px;font-weight:700}
+.ad-abas button[aria-pressed="true"]{background:var(--texto);color:var(--escuro);border-color:var(--texto)}
+.ad-caixa{--x:50%;position:relative;aspect-ratio:4/5;max-width:560px;overflow:hidden;border-radius:2px;background:var(--ph);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ad-caixa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ad-antes{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ad-linha{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ad-pega{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:#141110;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ad-pega svg{width:26px;height:26px}
+.ad-rot{position:absolute;top:12px;padding:4px 10px;background:rgba(10,8,7,.7);color:#fff;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;pointer-events:none}
+.ad-rot.a{left:12px}.ad-rot.d{right:12px}
+.ad-leg{margin-top:12px;color:var(--suave)}
+
+/* quiz (opcional, CONFIG.quiz): painel por cima da página, uma pergunta por vez */
+.qz{position:fixed;inset:0;z-index:72;background:rgba(10,8,7,.6);display:none;align-items:flex-end;justify-content:center}
+.qz.on{display:flex}
+.qz-p{position:relative;width:100%;max-width:560px;max-height:100%;overflow:auto;background:var(--fundo);color:var(--tinta);border-radius:6px 6px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));animation:qzSobe .35s cubic-bezier(.22,1,.36,1)}
+@keyframes qzSobe{from{transform:translateY(40px);opacity:0}}
+.qz-topo{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.qz-barra{flex:1;display:flex;gap:6px}
+.qz-barra i{flex:1;height:5px;background:#D8D4CB;transition:background .3s}
+.qz-barra i.ok{background:var(--cor)}
+.qz-x{width:44px;height:44px;font-size:30px;line-height:1;margin-right:-8px}
+.qz-passo{font-weight:700;color:#57544E;font-size:.9rem;margin-bottom:6px}
+.qz h3{font-size:2.2rem;margin-bottom:18px}
+.qz-ops{display:grid;gap:10px}
+.qz-op{min-height:58px;padding:12px 16px;text-align:left;border:2px solid #D8D4CB;border-radius:2px;font-weight:700;font-size:1.05rem;transition:border-color .2s,background .2s,transform .1s}
+.qz-op:hover{border-color:var(--cor)}
+.qz-op:active{transform:scale(.98)}
+.qz-op.sel{background:var(--cor);border-color:var(--cor);color:var(--cor-txt)}
+.qz-corpo{animation:qzEntra .35s ease}
+@keyframes qzEntra{from{transform:translateX(24px);opacity:0}}
+.qz-res-foto{aspect-ratio:3/2;overflow:hidden;border-radius:2px;margin-bottom:16px;background:#D9D6CF}
+.qz-res-foto img{width:100%;height:100%;object-fit:cover}
+.qz-res p{color:#57544E;margin-bottom:8px}
+.qz-res .preco{font-weight:700;color:var(--tinta);margin-bottom:18px}
+.qz-acoes{display:grid;gap:10px}
+.qz-acoes .btn{width:100%}
+.qz-acoes .btn-sec{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.qz-refaz{margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+@media (min-width:980px){
+  .sacola{left:auto;right:24px;bottom:24px;width:420px;border-radius:2px}
+  .pv{grid-template-columns:minmax(0,520px) 1fr;gap:64px;align-items:center}
+  .pv-cores{grid-template-columns:repeat(5,64px)}
+  .ad-wrap{display:grid;grid-template-columns:1fr minmax(0,560px);gap:64px;align-items:center}
+  .qz{align-items:center}
+  .qz-p{border-radius:4px;padding:28px 32px 32px}
+}
 .sem-duo .duo img{filter:none;mix-blend-mode:normal}
 .sem-duo .duo::after{opacity:.4}
 
@@ -443,9 +535,28 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
     <div class="wrap">
       <h2 class="rv tit" id="cat-titulo"></h2><p class="intro rv" id="cat-texto"></p><p class="aviso rv" id="cat-aviso"></p>
+      <div class="qz-chama rv" id="qz-chama"></div>
       <div class="cat-abas rv" id="cat-abas" role="group"></div>
       <div class="cat-grade rv" id="cat-grade"></div>
       <p class="cat-rod" id="cat-rod"></p>
+    </div>
+  </section>
+
+  <section class="s-cor etapa" id="provador">
+    <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
+    <div class="wrap">
+      <div class="pv" id="pv">
+        <div class="pv-foto rv" id="pv-foto"></div>
+        <div class="pv-ctrl">
+          <h2 class="rv tit" id="pv-titulo"></h2><p class="intro rv" id="pv-texto"></p>
+          <div class="rv">
+            <div class="pv-nome" id="pv-nome" aria-live="polite"></div><p class="pv-sub" id="pv-sub"></p>
+            <div class="pv-cores" id="pv-cores" role="group"></div>
+            <div class="pv-acab" id="pv-acab" role="group" aria-label="Acabamento"></div>
+            <a class="btn" id="pv-btn" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -476,6 +587,25 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
       <div class="trilho rv" id="m-lista"></div>
     </div></div>
     <div class="wrap"><p class="dica" id="m-dica">Arraste pro lado pra ver todos.</p></div>
+  </section>
+
+  <section class="s-escuro etapa" id="antes">
+    <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
+    <div class="wrap ad-wrap">
+      <div>
+        <h2 class="rv tit" id="ad-titulo"></h2><p class="intro rv" id="ad-texto"></p><p class="aviso rv" id="ad-aviso"></p>
+        <div class="ad-abas rv" id="ad-abas" role="group"></div>
+      </div>
+      <div class="rv">
+        <div class="ad-caixa" id="ad-caixa">
+          <img id="ad-depois" alt="" draggable="false"><img class="ad-antes" id="ad-antes" alt="" draggable="false">
+          <span class="ad-rot a">Antes</span><span class="ad-rot d">Depois</span>
+          <span class="ad-linha"></span>
+          <button class="ad-pega" id="ad-pega" role="slider" aria-label="Arraste pra comparar antes e depois" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="ad-leg" id="ad-leg"></p>
+      </div>
+    </div>
   </section>
 
   <section class="s-cor etapa" id="planos">
@@ -519,6 +649,19 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   <a class="wa js-wa" target="_blank" rel="noopener"><svg data-i="wa"></svg><span>WhatsApp</span></a>
 </div>
 
+<div class="sacola" id="sacola" aria-live="polite">
+  <div class="sc-info"><b><span class="sc-num" id="sc-num">0</span><span id="sc-total"></span></b><span id="sc-lista"></span></div>
+  <a class="btn" id="sc-btn" target="_blank" rel="noopener"></a>
+  <button class="sc-x" id="sc-x" aria-label="Limpar o horário">×</button>
+</div>
+
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="Teste">
+  <div class="qz-p">
+    <div class="qz-topo"><div class="qz-barra" id="qz-barra"></div><button class="qz-x" id="qz-x" aria-label="Fechar">×</button></div>
+    <div id="qz-corpo"></div>
+  </div>
+</div>
+
 <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada">
   <button class="x" id="lb-x" aria-label="Fechar">×</button>
   <div class="conteudo" id="lb-c"></div>
@@ -534,6 +677,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   const C = CONFIG, $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const num = s => String(s || "").replace(/\D/g, "");
+  const duracao = m => m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}` : `${m} min`;
   const WA = C.whatsappLink || `https://wa.me/55${num(C.whatsapp)}?text=${encodeURIComponent(C.mensagemWhatsApp.replace(/\{nome\}/g, C.nome))}`;
   const TEL = `tel:+55${num(C.telefone)}`;
   const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.endereco + ", " + C.cidade + " " + C.uf)}`;
@@ -554,6 +698,13 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   /* catálogo é opcional: sem ele a seção some e o site fica igual aos de antes */
   const CAT = C.catalogo;
   if (!CAT) $("catalogo").remove();
+  /* recursos interativos opcionais (kit salão, 04/12): sem o campo no CONFIG, a peça some e o site fica como antes */
+  const PV = C.provador, AD = C.antesDepois, QZ = C.quiz, CARR = CAT && CAT.carrinho;
+  const some = id => { const el = $(id); el && el.remove(); };
+  if (!PV) some("provador");
+  if (!AD) some("antes");
+  if (!QZ) { some("qz"); some("qz-chama"); }
+  if (!CARR) some("sacola");
 
   /* ---------- jornada de cor: uma etapa por seção (hero + 5) ---------- */
   const hex = h => { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -566,7 +717,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     karate: [["Faixa branca", "#efe9de", "#efe9de", 0], ["Faixa amarela", "#d9a400", "#f2c230", 0], ["Faixa laranja", "#d9640f", "#f08a24", 0], ["Faixa verde", "#1f7a3a", "#4fbf6c", 0], ["Faixa marrom", "#5e3a1f", "#d39a62", 0], ["Faixa preta", "#121010", "#e0453a", 1]]
   };
   const etapas = [...document.querySelectorAll(".etapa")];
-  const tituloDe = { topo: C.nome, catalogo: CAT && CAT.titulo, espaco: C.galeria.titulo, horarios: C.modalidades.titulo, planos: C.planos.titulo, professor: C.professor.titulo, contato: C.contato.titulo };
+  const tituloDe = { topo: C.nome, catalogo: CAT && CAT.titulo, provador: PV && PV.titulo, antes: AD && AD.titulo, espaco: C.galeria.titulo, horarios: C.modalidades.titulo, planos: C.planos.titulo, professor: C.professor.titulo, contato: C.contato.titulo };
   let tipo = C.jornada;
   if (!tipo) { const n = (C.nicho + " " + C.complemento).toLowerCase(); tipo = /jiu/.test(n) ? "jiu" : /karat/.test(n) ? "karate" : "marca"; }
   let J = Array.isArray(tipo) ? tipo.map(e => [e.nome, e.tecido, e.acento || e.tecido, e.graus || 0]) : PRESETS[tipo];
@@ -713,9 +864,153 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     $("cat-abas").innerHTML = CAT.categorias.map((c, ci) => `<button class="cat-aba" data-c="${ci}" aria-pressed="${ci === 0}">${esc(c.nome)}<small>${c.itens.length}</small></button>`).join("");
     $("cat-grade").innerHTML = CAT_ITENS.map((it, k) => `<article class="cat-item" data-c="${it.ci}"${it.ci ? " hidden" : ""}>
       <figure class="cat-foto" data-k="${k}">${it.img ? img(it.img, it.nome, 800, 1000, false, "(min-width:980px) 25vw, (min-width:700px) 33vw, 50vw") : ph(it.nome)}${it.codigo ? `<span class="cat-cod">${esc(it.codigo)}</span>` : ""}</figure>
-      <div class="cat-bd"><h3>${esc(it.nome)}</h3>${it.desc ? `<p class="cat-desc">${esc(it.desc)}</p>` : ""}<div class="cat-preco">${esc(it.preco || "")}</div>
-      <a class="btn cat-btn" href="${pedido(it)}" target="_blank" rel="noopener"><svg data-i="wa"></svg><span>${esc(CAT.botao || "Pedir este")}</span></a></div></article>`).join("");
+      <div class="cat-bd"><h3>${esc(it.nome)}</h3>${it.desc ? `<p class="cat-desc">${esc(it.desc)}</p>` : ""}${CARR && it.min ? `<div class="cat-tempo">Leva ${duracao(it.min)}</div>` : ""}<div class="cat-preco">${esc(it.preco || "")}</div>
+      ${CARR ? `<button class="btn cat-btn cat-add" data-k="${k}" aria-pressed="false"><span>${esc(CARR.botaoAdd || "Adicionar")}</span></button>`
+             : `<a class="btn cat-btn" href="${pedido(it)}" target="_blank" rel="noopener"><svg data-i="wa"></svg><span>${esc(CAT.botao || "Pedir este")}</span></a>`}</div></article>`).join("");
     $("cat-abas").addEventListener("click", e => { const b = e.target.closest(".cat-aba"); if (b) mostraCat(+b.dataset.c); });
+  }
+
+  /* monte seu horário: cada serviço vira "adicionar"; a sacola soma preço e tempo e manda tudo num WhatsApp só */
+  const escolhidos = new Set();
+  const valor = p => { const m = String(p || "").replace(/\./g, "").match(/(\d+)(?:,(\d+))?/); return m ? +m[1] + (m[2] ? +("0." + m[2]) : 0) : 0; };
+  const reais = v => "R$ " + v.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+  const alternaHorario = (k, liga) => {
+    if (!CARR) return;
+    liga = liga ?? !escolhidos.has(k);
+    liga ? escolhidos.add(k) : escolhidos.delete(k);
+    const b = $("cat-grade").querySelector(`.cat-add[data-k="${k}"]`);
+    if (b) { b.setAttribute("aria-pressed", liga); b.querySelector("span").textContent = liga ? (CARR.botaoOk || "No horário") : (CARR.botaoAdd || "Adicionar"); b.closest(".cat-item").classList.toggle("no-horario", liga); }
+    atualizaSacola(true);
+  };
+  const atualizaSacola = pulo => {
+    const its = [...escolhidos].map(k => CAT_ITENS[k]);
+    const sc = $("sacola");
+    sc.classList.toggle("on", its.length > 0);
+    if (!its.length) return;
+    const total = its.reduce((s, it) => s + valor(it.preco), 0), min = its.reduce((s, it) => s + (it.min || 0), 0);
+    const aPartir = its.some(it => /partir/i.test(it.preco || ""));
+    const totalTxt = (aPartir ? "a partir de " : "") + reais(total);
+    $("sc-num").textContent = its.length;
+    $("sc-total").textContent = totalTxt + (min ? `, umas ${duracao(min)}` : "");
+    $("sc-lista").textContent = its.map(it => it.nome).join(", ");
+    const lista = its.map(it => `- ${it.nome}${it.codigo ? " (" + it.codigo + ")" : ""}`).join("\n");
+    const msg = (CARR.mensagem || "Olá, vim pelo site do {nome} e quero agendar:\n{lista}\nTotal {total}. Qual o próximo horário?")
+      .replace(/\{nome\}/g, C.nome).replace(/\{lista\}/g, lista).replace(/\{total\}/g, totalTxt).replace(/\{tempo\}/g, min ? duracao(min) : "");
+    $("sc-btn").href = C.whatsappLink || `https://wa.me/55${num(C.whatsapp)}?text=${encodeURIComponent(msg)}`;
+    if (pulo) { sc.classList.remove("pulo"); void sc.offsetWidth; sc.classList.add("pulo"); }
+  };
+  if (CARR) {
+    $("sc-btn").innerHTML = `<svg data-i="wa"></svg><span>${esc(CARR.enviar || "Agendar tudo")}</span>`;
+    $("cat-grade").addEventListener("click", e => { const b = e.target.closest(".cat-add"); if (b) alternaHorario(+b.dataset.k); });
+    $("sc-x").onclick = () => [...escolhidos].forEach(k => alternaHorario(k, false));
+  }
+
+  /* provador de esmalte: a cor entra por cima numa pincelada da esquerda pra direita */
+  if (PV) {
+    $("pv-titulo").textContent = PV.titulo;
+    if (PV.texto) $("pv-texto").textContent = PV.texto; else $("pv-texto").remove();
+    const mk = `-webkit-mask-image:url('${PV.mascara}');mask-image:url('${PV.mascara}')`;
+    $("pv-foto").innerHTML = `<img src="${esc(PV.foto)}" alt="${esc(PV.alt || "Mão com as unhas pintadas na cor escolhida")}" width="800" height="1000" loading="lazy" decoding="async">
+      <div class="pv-tinta" id="pv-t0" style="${mk}"></div><div class="pv-tinta" id="pv-t1" style="${mk}"></div>
+      <div class="pv-glit" style="${mk}"></div>${PV.brilho ? `<img class="pv-brilho" src="${esc(PV.brilho)}" alt="" loading="lazy">` : ""}`;
+    $("pv-cores").setAttribute("aria-label", PV.titulo);
+    $("pv-cores").innerHTML = PV.cores.map((c, i) => `<button class="pv-cor" data-i="${i}" style="background:${c.hex}" aria-label="${esc(c.nome)}" aria-pressed="${i === 0}"></button>`).join("");
+    const acabs = PV.acabamentos || ["Cremoso", "Glitter"];
+    $("pv-acab").innerHTML = acabs.map((a, i) => `<button data-i="${i}" aria-pressed="${i === 0}">${esc(a)}</button>`).join("");
+    let pvCor = 0, pvAc = 0, camada = 0;
+    const pinta = (i, anima) => {
+      const c = PV.cores[i], nova = $("pv-t" + (camada ^ 1)), velha = $("pv-t" + camada);
+      nova.style.transition = "none"; nova.classList.add("entra"); nova.style.background = c.hex; nova.style.zIndex = 2; velha.style.zIndex = 1;
+      void nova.offsetWidth;
+      if (anima) { nova.style.transition = ""; nova.classList.remove("entra"); }
+      else { nova.classList.remove("entra"); void nova.offsetWidth; nova.style.transition = ""; }
+      camada ^= 1; pvCor = i;
+      $("pv-cores").querySelectorAll(".pv-cor").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
+      $("pv-nome").textContent = c.nome; $("pv-sub").textContent = c.desc || "";
+      $("pv-btn").href = C.whatsappLink || `https://wa.me/55${num(C.whatsapp)}?text=${encodeURIComponent((PV.mensagem || "Olá, vim pelo site do {nome} e quero fazer a unha na cor {cor}, {acabamento}. Qual o próximo horário?").replace(/\{nome\}/g, C.nome).replace(/\{cor\}/g, c.nome).replace(/\{acabamento\}/g, acabs[pvAc].toLowerCase()))}`;
+    };
+    $("pv-btn").innerHTML = `<svg data-i="wa"></svg><span>${esc(PV.botao || "Quero essa cor")}</span>`;
+    $("pv-cores").addEventListener("click", e => { const b = e.target.closest(".pv-cor"); if (b && +b.dataset.i !== pvCor) pinta(+b.dataset.i, true); });
+    $("pv-acab").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pvAc = +b.dataset.i;
+      $("pv-acab").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("pv").classList.toggle("glitter", /glit/i.test(acabs[pvAc])); pinta(pvCor, false); });
+    pinta(0, false);
+  }
+
+  /* antes e depois: a barra segue o dedo/mouse na horizontal; na vertical a página continua rolando */
+  if (AD) {
+    $("ad-titulo").textContent = AD.titulo;
+    if (AD.texto) $("ad-texto").textContent = AD.texto; else $("ad-texto").remove();
+    if (AD.aviso) $("ad-aviso").textContent = AD.aviso; else $("ad-aviso").remove();
+    const cx = $("ad-caixa"), pega = $("ad-pega");
+    const posX = p => { p = Math.max(0, Math.min(100, p)); cx.style.setProperty("--x", p + "%"); pega.setAttribute("aria-valuenow", Math.round(p)); };
+    const src = s => /unsplash\.com/.test(s) ? s.split("?")[0] + "?w=1000&q=72&auto=format" : s;
+    const mostraAD = i => {
+      const it = AD.itens[i];
+      $("ad-depois").src = src(it.depois); $("ad-depois").alt = it.nome + ", depois";
+      $("ad-antes").src = src(it.antes || it.depois); $("ad-antes").alt = it.nome + ", antes";
+      $("ad-antes").style.filter = it.antes ? "" : (it.filtroAntes || "saturate(.35) brightness(.7) contrast(.95)");
+      [$("ad-depois"), $("ad-antes")].forEach(im => im.style.objectPosition = it.foco || "50% 50%");
+      $("ad-leg").textContent = it.legenda || "";
+      $("ad-abas").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === i));
+      posX(50);
+    };
+    if (AD.itens.length > 1) $("ad-abas").innerHTML = AD.itens.map((it, i) => `<button data-i="${i}" aria-pressed="${i === 0}">${esc(it.nome)}</button>`).join("");
+    else $("ad-abas").remove();
+    $("ad-abas") && $("ad-abas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostraAD(+b.dataset.i); });
+    let arrasta = false, x0 = 0, y0a = 0, decidiu = false;
+    const deX = e => { const b = cx.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; };
+    cx.addEventListener("pointerdown", e => { arrasta = true; decidiu = e.pointerType === "mouse"; x0 = e.clientX; y0a = e.clientY; if (decidiu) { cx.setPointerCapture(e.pointerId); posX(deX(e)); } });
+    cx.addEventListener("pointermove", e => {
+      if (!arrasta) return;
+      if (!decidiu) { const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0a); if (dx < 6 && dy < 6) return; if (dy > dx) { arrasta = false; return; } decidiu = true; cx.setPointerCapture(e.pointerId); }
+      posX(deX(e));
+    });
+    ["pointerup", "pointercancel"].forEach(ev => cx.addEventListener(ev, e => { if (arrasta && !decidiu && e.type === "pointerup") posX(deX(e)); arrasta = false; }));
+    pega.addEventListener("keydown", e => { const v = +pega.getAttribute("aria-valuenow"); if (e.key === "ArrowLeft") { posX(v - 5); e.preventDefault(); } if (e.key === "ArrowRight") { posX(v + 5); e.preventDefault(); } });
+    mostraAD(0);
+  }
+
+  /* quiz: 3 perguntas, soma pontos por resultado e indica o serviço com o botão de agendar */
+  let abreQuiz = () => {};
+  if (QZ) {
+    const qz = $("qz"), corpo = $("qz-corpo"), nP = QZ.perguntas.length;
+    $("qz-chama").innerHTML = `<p>${esc(QZ.chamada || "Não sabe o que escolher? Responde 3 perguntas.")}</p><button class="btn js-quiz" type="button">${esc(QZ.botaoAbrir || "Fazer o teste")}</button>`;
+    $("qz-barra").innerHTML = "<i></i>".repeat(nP);
+    let pts = {}, passo = 0;
+    const barra = n => $("qz-barra").querySelectorAll("i").forEach((el, i) => el.classList.toggle("ok", i < n));
+    const pergunta = () => {
+      const q = QZ.perguntas[passo]; barra(passo);
+      corpo.innerHTML = `<div class="qz-corpo"><p class="qz-passo">Pergunta ${passo + 1} de ${nP}</p><h3>${esc(q.p)}</h3>
+        <div class="qz-ops">${q.opcoes.map((o, i) => `<button class="qz-op" data-i="${i}">${esc(o.t)}</button>`).join("")}</div></div>`;
+      corpo.querySelector(".qz-op").focus({ preventScroll: true });
+    };
+    const resultado = () => {
+      barra(nP);
+      const chave = Object.keys(QZ.resultados).sort((a, b) => (pts[b] || 0) - (pts[a] || 0))[0];
+      const R = QZ.resultados[chave];
+      const msg = (QZ.mensagem || "Olá, vim pelo site do {nome}. Fiz o teste e deu {resultado}. Qual o próximo horário?").replace(/\{nome\}/g, C.nome).replace(/\{resultado\}/g, R.titulo);
+      const ks = CARR && R.codigos ? CAT_ITENS.map((it, k) => R.codigos.includes(it.codigo) ? k : -1).filter(k => k >= 0) : [];
+      corpo.innerHTML = `<div class="qz-corpo qz-res"><p class="qz-passo">${esc(QZ.rotuloResultado || "O teste indicou")}</p>
+        ${R.img ? `<div class="qz-res-foto">${img(R.img, R.titulo, 900, 600, true, "(min-width:980px) 560px, 100vw")}</div>` : ""}
+        <h3>${esc(R.titulo)}</h3><p>${esc(R.texto)}</p>${R.preco ? `<p class="preco">${esc(R.preco)}</p>` : ""}
+        <div class="qz-acoes"><a class="btn" style="background:#1F8F4E;border-color:#1F8F4E;color:#fff" href="${C.whatsappLink || `https://wa.me/55${num(C.whatsapp)}?text=${encodeURIComponent(msg)}`}" target="_blank" rel="noopener">${I.wa}<span>${esc(QZ.botao || "Agendar pelo WhatsApp")}</span></a>
+        ${ks.length ? `<button class="btn btn-sec" id="qz-add">${esc(QZ.botaoHorario || "Pôr no meu horário")}</button>` : ""}</div>
+        <button class="qz-refaz" id="qz-refaz">Refazer o teste</button></div>`;
+      $("qz-refaz").onclick = () => { pts = {}; passo = 0; pergunta(); };
+      if (ks.length) $("qz-add").onclick = () => { ks.forEach(k => alternaHorario(k, true)); fechaQuiz(); const g = $("catalogo"); lenis ? lenis.scrollTo(g, { offset: -54 }) : g.scrollIntoView(); };
+    };
+    corpo.addEventListener("click", e => {
+      const b = e.target.closest(".qz-op"); if (!b || corpo.dataset.trava) return;
+      b.classList.add("sel"); corpo.dataset.trava = 1;
+      Object.entries(QZ.perguntas[passo].opcoes[+b.dataset.i].v || {}).forEach(([k, v]) => pts[k] = (pts[k] || 0) + v);
+      setTimeout(() => { delete corpo.dataset.trava; passo++; passo < nP ? pergunta() : resultado(); }, 260);
+    });
+    abreQuiz = () => { pts = {}; passo = 0; pergunta(); qz.classList.add("on"); document.body.style.overflow = "hidden"; lenis && lenis.stop(); };
+    var fechaQuiz = () => { qz.classList.remove("on"); document.body.style.overflow = ""; lenis && lenis.start(); };
+    $("qz-x").onclick = fechaQuiz;
+    qz.addEventListener("click", e => { if (e.target === qz) fechaQuiz(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && qz.classList.contains("on")) fechaQuiz(); });
+    document.addEventListener("click", e => { const a = e.target.closest('.js-quiz, a[href="#quiz"]'); if (!a) return; e.preventDefault(); e.stopPropagation(); abreQuiz(); }, true);
   }
 
   const M = C.modalidades;
