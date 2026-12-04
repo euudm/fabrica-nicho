@@ -320,7 +320,9 @@ section{padding:0 0 72px;position:relative;color:var(--texto)}
 .pv-foto{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#ddd;isolation:isolate;max-width:520px;width:100%}
 .pv-foto>*{position:absolute;inset:0;width:100%;height:100%}
 .pv-foto img{object-fit:cover}
-.pv-tinta{-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;mix-blend-mode:multiply;transition:clip-path .65s cubic-bezier(.65,0,.35,1)}
+.pv-tintas{mix-blend-mode:multiply;isolation:isolate;z-index:2}
+.pv-tintas>*{position:absolute;inset:0}
+.pv-tinta{-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;transition:clip-path .65s cubic-bezier(.65,0,.35,1)}
 .pv-tinta.entra{clip-path:inset(0 100% 0 0)}
 .pv-glit{-webkit-mask-size:cover;mask-size:cover;mix-blend-mode:screen;opacity:0;transition:opacity .4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:90px 90px}
 .pv.glitter .pv-glit{opacity:.9}
@@ -911,7 +913,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     if (PV.texto) $("pv-texto").textContent = PV.texto; else $("pv-texto").remove();
     const mk = `-webkit-mask-image:url('${PV.mascara}');mask-image:url('${PV.mascara}')`;
     $("pv-foto").innerHTML = `<img src="${esc(PV.foto)}" alt="${esc(PV.alt || "Mão com as unhas pintadas na cor escolhida")}" width="800" height="1000" loading="lazy" decoding="async">
-      <div class="pv-tinta" id="pv-t0" style="${mk}"></div><div class="pv-tinta" id="pv-t1" style="${mk}"></div>
+      <div class="pv-tintas"><div class="pv-tinta" id="pv-t0" style="${mk}"></div><div class="pv-tinta" id="pv-t1" style="${mk}"></div></div>
       <div class="pv-glit" style="${mk}"></div>${PV.brilho ? `<img class="pv-brilho" src="${esc(PV.brilho)}" alt="" loading="lazy">` : ""}`;
     $("pv-cores").setAttribute("aria-label", PV.titulo);
     $("pv-cores").innerHTML = PV.cores.map((c, i) => `<button class="pv-cor" data-i="${i}" style="background:${c.hex}" aria-label="${esc(c.nome)}" aria-pressed="${i === 0}"></button>`).join("");
