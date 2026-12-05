@@ -20,7 +20,7 @@
   tinta: "#171112",          /* o preto do HK Black */
   marca: { img: "logo.png", imgClaro: "logo-claro.png", prop: 2.143, noHero: true },
   mensagemWhatsApp: "Olá, vim pelo site da {nome} e queria marcar um horário.",
-  menu: [["#catalogo", "Serviços"], ["#antes", "Antes e depois"], ["#planos", "Pacotes"], ["#professor", "A Hana"], ["#contato", "Onde fica"]],
+  menu: [["#catalogo", "Serviços"], ["#espaco", "Trabalhos"], ["#planos", "Pacotes"], ["#professor", "A Hana"], ["#contato", "Onde fica"]],
 
   seo: {
     title: "Hana Karoline Beauty | Sobrancelha, brow lamination e cílios em Barueri",
@@ -76,17 +76,6 @@
         { codigo: "K03", nome: "Curso de design de sobrancelha", desc: "Teoria, medição e prática em modelo.", preco: "sob consulta", img: "g-atendimento.jpg" },
         { codigo: "K04", nome: "Curso de brow lamination", desc: "Pra quem já faz design e quer somar o serviço.", preco: "sob consulta", img: "https://images.unsplash.com/photo-1735151225868-3f40c5b51396" }
       ] }
-    ]
-  },
-
-  antesDepois: {
-    titulo: "Antes e depois",
-    texto: "Arraste a barra pro lado pra comparar.",
-    aviso: "A primeira é de uma cliente do estúdio, tirada do Instagram. As outras duas são ilustrativas: o antes é a mesma foto com filtro.",
-    itens: [
-      { nome: "Brow lamination", depois: "depois-sobrancelha.jpg", antes: "antes-sobrancelha.jpg", foco: "24% 50%", legenda: "Brow lamination com design, cliente do estúdio." },
-      { nome: "Henna", depois: "https://images.unsplash.com/photo-1666858619985-701e36b3bc57", filtroAntes: "saturate(.4) brightness(1.12) contrast(.82)", legenda: "Design com henna pra preencher as falhas." },
-      { nome: "Lash lifting", depois: "https://images.unsplash.com/photo-1656484899207-0fe871c028c3", filtroAntes: "saturate(.5) brightness(1.08) contrast(.85) blur(.5px)", legenda: "Lash lifting, curva no cílio natural." }
     ]
   },
 
@@ -154,14 +143,14 @@
   },
 
   galeria: {
-    titulo: "O estúdio",
-    texto: "Fotos do Instagram do estúdio, em Barueri.",
+    titulo: "Trabalhos e estúdio",
+    texto: "Fotos do Instagram do estúdio, em Barueri. Toque pra ampliar.",
     fotos: [
+      { img: "g-antes-depois.jpg", legenda: "Antes e depois de brow lamination: em cima o antes", semFiltro: true },
       { img: "g-parede.jpg", legenda: "A parede rosa do estúdio" },
       { img: "g-atendimento.jpg", legenda: "Atendimento de sobrancelha" },
       { img: "g-black.jpg", legenda: "HK Black", semFiltro: true },
       { img: "g-modelo.jpg", legenda: "Sobrancelha e cílios prontos" },
-      { img: "g-cafe.jpg", legenda: "Cliente da casa" },
       { img: "https://images.unsplash.com/photo-1547078902-2911dfaaa53a", legenda: "Olhar marcado" }
     ]
   },
