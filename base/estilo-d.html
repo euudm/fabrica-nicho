@@ -389,6 +389,104 @@ section{padding:0 0 72px;position:relative;color:var(--texto)}
   .qz{align-items:center}
   .qz-p{border-radius:4px;padding:28px 32px 32px}
 }
+/* quartos (opcional, CONFIG.quartos, kit pousada 09/12): fotos grandes que deslizam + ficha + diária por temporada */
+.qts{display:grid;gap:80px}
+.qt{display:grid;gap:22px}
+.qt-gal{position:relative;margin:0 -20px}
+.qt-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline-offset:-3px}
+.qt-fotos::-webkit-scrollbar{display:none}
+.qt-fotos figure{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;overflow:hidden;cursor:zoom-in;background:var(--ph)}
+.qt-fotos img{width:100%;height:100%;object-fit:cover}
+.qt-cont{position:absolute;right:20px;top:14px;background:rgba(10,8,7,.72);color:#fff;font-family:var(--cond);font-weight:800;font-size:1.05rem;letter-spacing:.12em;padding:5px 10px;pointer-events:none}
+.qt-leg{display:flex;gap:12px;align-items:baseline;padding:10px 20px 0;color:var(--suave);font-size:.95rem;min-height:2.6em}
+.qt-leg b{font-family:var(--cond);font-weight:900;font-size:1.1rem;color:var(--texto);letter-spacing:.06em;flex:none}
+.qt-barra{display:flex;gap:4px;padding:0 20px;margin-top:8px}
+.qt-barra i{flex:1;height:3px;background:var(--linha);transition:background .3s}
+.qt-barra i.on{background:var(--texto)}
+.qt-seta{display:none;position:absolute;top:calc(50% - 40px);width:52px;height:52px;margin-top:-26px;background:var(--fundo);color:var(--tinta);border-radius:2px;place-items:center;transition:transform .15s,opacity .2s}
+.qt-seta:active{transform:scale(.94)}
+.qt-seta[disabled]{opacity:0;pointer-events:none}
+.qt-seta svg{width:24px;height:24px}
+.qt-seta.ant{left:16px}.qt-seta.prox{right:16px}
+.qt-cod{display:inline-block;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+.qt h3{font-size:clamp(2.5rem,11vw,3.3rem)}
+.qt-resumo{font-weight:700;color:var(--destaque);margin:8px 0 10px;font-size:1.05rem}
+.qt-desc{color:var(--suave)}
+.qt-ficha{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:2px solid var(--texto);margin-top:20px}
+.qt-ficha div{padding:10px 0;border-bottom:1px solid var(--linha);min-width:0}
+.qt-ficha dt{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--suave)}
+.qt-ficha dd{font-weight:700;font-size:1.02rem}
+.qt-com{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;list-style:none}
+.qt-com li{border:1px solid var(--linha);padding:6px 10px;font-size:.9rem;font-weight:600;border-radius:2px}
+.qt-diarias{margin-top:22px;border:2px solid var(--texto);border-radius:2px}
+.qt-diarias div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--linha)}
+.qt-diarias div:last-child{border:0}
+.qt-diarias .qt-dtit{background:var(--texto);color:var(--fundo);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:8px 14px}
+.qt-diarias b{font-family:var(--cond);font-weight:900;font-size:1.6rem;line-height:1}
+.qt-diarias div:nth-child(2) b{color:var(--cor)}
+.qt .qt-btn{margin-top:18px;width:100%}
+
+/* consultar data (opcional, CONFIG.reserva): datas + pessoas, a conta sai noite por noite e vai pronta pro WhatsApp */
+.rs{display:grid;gap:32px}
+.rs-form{display:grid;gap:22px}
+.rs-rot{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;color:var(--suave)}
+.rs-quartos{display:flex;flex-wrap:wrap;gap:8px}
+.rs-quartos button{min-height:48px;padding:0 14px;border:1.5px solid var(--linha);border-radius:2px;font-weight:700;transition:background .2s,color .2s,transform .1s}
+.rs-quartos button:active{transform:scale(.97)}
+.rs-quartos button[aria-pressed="true"]{background:var(--texto);color:var(--cor);border-color:var(--texto)}
+.rs-datas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rs-datas input{width:100%;min-height:54px;padding:0 12px;border:1.5px solid var(--linha);border-radius:2px;background:rgba(255,255,255,.08);color:var(--texto);font:inherit;font-weight:700;color-scheme:dark}
+.cor-txt-escuro .rs-datas input{color-scheme:light}
+.rs-datas input:focus-visible,.rs-step button:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+.rs-cont{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linha)}
+.rs-cont>span{font-weight:700}
+.rs-cont small{display:block;font-size:.86rem;color:var(--suave);font-weight:400}
+.rs-step{display:flex;align-items:center;gap:4px;flex:none}
+.rs-step button{width:46px;height:46px;border:1.5px solid var(--linha);border-radius:2px;font-size:1.4rem;line-height:1}
+.rs-step button:active{transform:scale(.94)}
+.rs-step output{min-width:34px;text-align:center;font-weight:700;font-size:1.2rem}
+.rs-pet{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700;cursor:pointer}
+.rs-pet input{width:22px;height:22px;accent-color:var(--cor-clara)}
+.rs-pet small{display:block;font-weight:400;color:var(--suave);font-size:.86rem}
+.rs-res{background:var(--fundo);color:var(--tinta);padding:24px 20px;border-radius:2px;position:relative}
+.rs-res::before{content:"";position:absolute;left:0;right:0;top:-7px;height:8px;background:radial-gradient(circle at 7px 0,transparent 6px,var(--fundo) 6.5px) -7px 0/14px 8px repeat-x}
+.rs-sua{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#57544E}
+.rs-res h3{font-size:2.3rem;margin-top:4px}
+.rs-per{color:#57544E;margin:6px 0 16px}
+.rs-noites{list-style:none;border-top:2px solid var(--tinta);max-height:300px;overflow:auto}
+.rs-noites li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #D8D4CB;font-size:.98rem}
+.rs-noites li span{font-weight:700}
+.rs-noites em{font-style:normal;font-weight:400;color:#57544E;font-size:.88rem;margin-left:6px}
+.rs-noites i{display:block;width:10px;height:10px;border-radius:50%;background:#A9B3AE}
+.rs-noites i.t-fds{background:#C99A4E}.rs-noites i.t-alta{background:var(--cor)}.rs-noites i.t-feriado{background:#B4452F}.rs-noites i.t-x{background:transparent;border:2px solid #A9B3AE}
+.rs-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;padding-top:12px;border-top:2px solid var(--tinta);font-weight:700}
+.rs-total b{font-family:var(--cond);font-weight:900;font-size:2.8rem;line-height:1}
+.rs-alerta{margin-top:12px;padding:10px 12px;background:#F4E2CC;border-left:3px solid #B4452F;font-weight:600;font-size:.94rem;color:#3A2A20}
+.rs-res .btn{width:100%;margin-top:16px;background:#1F8F4E;border-color:#1F8F4E;color:#fff}
+.rs-obs{margin-top:12px;font-size:.86rem;color:#57544E}
+.rs-vazio{color:#57544E;font-weight:600;padding:12px 0}
+
+/* foto ampliada com várias fotos (quartos): setas e arrastar pro lado */
+.lb-nav{display:none;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;color:#fff;background:rgba(255,255,255,.1);border-radius:2px;place-items:center}
+.lb-nav svg{width:26px;height:26px}
+.lb.multi .lb-nav{display:grid}
+.lb-ant{left:8px}.lb-prox{right:8px}
+.lb.multi .conteudo{aspect-ratio:1/1;max-width:1300px}
+@media (min-width:980px){
+  .qts{gap:140px}
+  .qt{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
+  .qt:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .qt:nth-child(even) .qt-gal{order:2}
+  .qt-gal{margin:0;position:sticky;top:90px}
+  .qt-fotos figure{aspect-ratio:5/4}
+  .qt-cont{right:16px}
+  .qt-leg,.qt-barra{padding-left:0;padding-right:0}
+  .qt-seta{display:grid}
+  .qt .qt-btn{width:auto}
+  .rs{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px;align-items:start}
+  .rs-res{position:sticky;top:90px;padding:30px 28px}
+  .lb.multi .conteudo{aspect-ratio:3/2}
+}
 .sem-duo .duo img{filter:none;mix-blend-mode:normal}
 .sem-duo .duo::after{opacity:.4}
 
@@ -544,6 +642,27 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     </div>
   </section>
 
+  <section class="s-claro etapa" id="quartos">
+    <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
+    <div class="wrap">
+      <h2 class="rv tit" id="qt-titulo"></h2><p class="intro rv" id="qt-texto"></p><p class="aviso rv" id="qt-aviso"></p>
+      <div class="qts" id="qt-lista"></div>
+    </div>
+  </section>
+
+  <section class="s-cor etapa" id="reserva">
+    <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
+    <div class="wrap">
+      <div class="rs">
+        <div>
+          <h2 class="rv tit" id="rs-titulo"></h2><p class="intro rv" id="rs-texto"></p>
+          <div class="rs-form rv" id="rs-form"></div>
+        </div>
+        <div class="rs-res rv" id="rs-res" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="s-cor etapa" id="provador">
     <div class="corte" aria-hidden="true"><div class="tira"><span></span></div></div>
     <div class="wrap">
@@ -666,6 +785,8 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
 
 <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada">
   <button class="x" id="lb-x" aria-label="Fechar">×</button>
+  <button class="lb-nav lb-ant" id="lb-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-nav lb-prox" id="lb-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="conteudo" id="lb-c"></div>
   <div class="leg" id="lb-leg"></div>
 </div>
@@ -707,6 +828,10 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   if (!AD) some("antes");
   if (!QZ) { some("qz"); some("qz-chama"); }
   if (!CARR) some("sacola");
+  /* kit pousada (09/12): quartos com fotos e diárias + consultar data. Sem os campos, as duas seções somem */
+  const QT = C.quartos, RS = QT && C.reserva;
+  if (!QT) some("quartos");
+  if (!RS) some("reserva");
 
   /* ---------- jornada de cor: uma etapa por seção (hero + 5) ---------- */
   const hex = h => { h = h.replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -719,7 +844,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     karate: [["Faixa branca", "#efe9de", "#efe9de", 0], ["Faixa amarela", "#d9a400", "#f2c230", 0], ["Faixa laranja", "#d9640f", "#f08a24", 0], ["Faixa verde", "#1f7a3a", "#4fbf6c", 0], ["Faixa marrom", "#5e3a1f", "#d39a62", 0], ["Faixa preta", "#121010", "#e0453a", 1]]
   };
   const etapas = [...document.querySelectorAll(".etapa")];
-  const tituloDe = { topo: C.nome, catalogo: CAT && CAT.titulo, provador: PV && PV.titulo, antes: AD && AD.titulo, espaco: C.galeria.titulo, horarios: C.modalidades.titulo, planos: C.planos.titulo, professor: C.professor.titulo, contato: C.contato.titulo };
+  const tituloDe = { topo: C.nome, catalogo: CAT && CAT.titulo, quartos: QT && QT.titulo, reserva: RS && RS.titulo,provador: PV && PV.titulo, antes: AD && AD.titulo, espaco: C.galeria.titulo, horarios: C.modalidades.titulo, planos: C.planos.titulo, professor: C.professor.titulo, contato: C.contato.titulo };
   let tipo = C.jornada;
   if (!tipo) { const n = (C.nicho + " " + C.complemento).toLowerCase(); tipo = /jiu/.test(n) ? "jiu" : /karat/.test(n) ? "karate" : "marca"; }
   let J = Array.isArray(tipo) ? tipo.map(e => [e.nome, e.tecido, e.acento || e.tecido, e.graus || 0]) : PRESETS[tipo];
@@ -907,6 +1032,137 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     $("sc-x").onclick = () => [...escolhidos].forEach(k => alternaHorario(k, false));
   }
 
+  /* ---------- quartos: fotos que deslizam (contador + legenda), ficha e diária por temporada ---------- */
+  const brl = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+  const SETA = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
+  const ROT = Object.assign({ semana: "Domingo a quinta", fds: "Sexta e sábado", alta: "Alta temporada", feriado: "Feriados" }, QT && QT.rotulos);
+  let escolheQuarto = () => {};
+  if (QT) {
+    $("qt-titulo").textContent = QT.titulo;
+    if (QT.texto) $("qt-texto").textContent = QT.texto; else $("qt-texto").remove();
+    if (QT.aviso) $("qt-aviso").textContent = QT.aviso; else $("qt-aviso").remove();
+    const dois = n => String(n).padStart(2, "0");
+    $("qt-lista").innerHTML = QT.itens.map((q, qi) => `<article class="qt" id="quarto-${qi + 1}">
+      <div class="qt-gal rv">
+        <div class="qt-fotos" data-q="${qi}" tabindex="0" role="group" aria-label="Fotos: ${esc(q.nome)}">${q.fotos.map((f, fi) =>
+          `<figure data-q="${qi}" data-f="${fi}">${img(f.img, f.legenda || q.nome, 1200, 960, false, "(min-width:980px) 60vw, 100vw")}</figure>`).join("")}</div>
+        <span class="qt-cont" aria-hidden="true">01 / ${dois(q.fotos.length)}</span>
+        <button class="qt-seta ant" data-d="-1" aria-label="Foto anterior" disabled>${SETA(-1)}</button><button class="qt-seta prox" data-d="1" aria-label="Próxima foto">${SETA(1)}</button>
+        <div class="qt-barra" aria-hidden="true">${q.fotos.map((_, fi) => `<i${fi ? "" : ' class="on"'}></i>`).join("")}</div>
+        <p class="qt-leg"><b>01</b><span>${esc(q.fotos[0].legenda || "")}</span></p>
+      </div>
+      <div class="qt-info rv">
+        ${q.codigo ? `<span class="qt-cod">${esc(q.codigo)}</span>` : ""}<h3>${esc(q.nome)}</h3>
+        ${q.resumo ? `<p class="qt-resumo">${esc(q.resumo)}</p>` : ""}${q.desc ? `<p class="qt-desc">${esc(q.desc)}</p>` : ""}
+        ${q.ficha ? `<dl class="qt-ficha">${q.ficha.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${q.comodidades ? `<ul class="qt-com">${q.comodidades.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+        <div class="qt-diarias"><div class="qt-dtit">${esc(QT.rotuloDiaria || "Diária com café da manhã")}</div>${["semana", "fds", "alta", "feriado"].filter(k => q.diarias[k]).map(k =>
+          `<div><span>${esc(ROT[k])}</span><b>${brl(q.diarias[k])}</b></div>`).join("")}</div>
+        ${RS ? `<a class="btn qt-btn" href="#reserva" data-q="${qi}">${esc(QT.botao || "Ver o preço das minhas datas")}</a>` : ""}
+      </div></article>`).join("");
+    /* contador, barrinha e legenda seguem a foto que está na frente */
+    $("qt-lista").querySelectorAll(".qt-fotos").forEach(tr => {
+      const q = QT.itens[+tr.dataset.q], gal = tr.closest(".qt-gal"), n = q.fotos.length;
+      let at = -1, pedido = false;
+      const marca = () => {
+        pedido = false;
+        const i = Math.max(0, Math.min(n - 1, Math.round(tr.scrollLeft / tr.clientWidth)));
+        if (i === at) return; at = i;
+        gal.querySelector(".qt-cont").textContent = `${dois(i + 1)} / ${dois(n)}`;
+        gal.querySelectorAll(".qt-barra i").forEach((el, k) => el.classList.toggle("on", k === i));
+        gal.querySelector(".qt-leg b").textContent = dois(i + 1);
+        gal.querySelector(".qt-leg span").textContent = q.fotos[i].legenda || "";
+        gal.querySelector(".ant").disabled = i === 0; gal.querySelector(".prox").disabled = i === n - 1;
+      };
+      tr.addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(marca); } }, { passive: true });
+      gal.querySelectorAll(".qt-seta").forEach(b => b.onclick = () => tr.scrollBy({ left: +b.dataset.d * tr.clientWidth, behavior: "smooth" }));
+      tr.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); tr.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * tr.clientWidth, behavior: "smooth" }); } });
+      marca();
+    });
+    $("qt-lista").addEventListener("click", e => { const b = e.target.closest(".qt-btn"); if (b) escolheQuarto(+b.dataset.q); });
+  }
+
+  /* ---------- consultar data: a conta sai noite por noite (semana, fim de semana, alta, feriado) ---------- */
+  let rsCalcula = null;
+  if (RS) {
+    $("rs-titulo").textContent = RS.titulo;
+    if (RS.texto) $("rs-texto").textContent = RS.texto; else $("rs-texto").remove();
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const deIso = s => { const [y, m, d] = String(s).split("-").map(Number); return y ? new Date(y, m - 1, d) : null; };
+    const soma = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+    const dia = d => `${SEM[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+    /* noite = a data em que a pessoa dorme; feriado.ate é o dia da saída (não conta) */
+    const tipoNoite = d => {
+      const s = iso(d), md = s.slice(5);
+      const fer = (RS.feriados || []).find(f => s >= f.de && s < f.ate);
+      if (fer) return ["feriado", fer];
+      if ((RS.alta || []).some(([a, b]) => a <= b ? md >= a && md <= b : md >= a || md <= b)) return ["alta"];
+      return [d.getDay() === 5 || d.getDay() === 6 ? "fds" : "semana"];
+    };
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const sexta = soma(hoje, ((5 - hoje.getDay() + 7) % 7) || 7);
+    const st = { q: 0, ent: iso(sexta), sai: iso(soma(sexta, 2)), ad: 2, cr: 0, pet: false };
+    const PET = RS.pet;
+    $("rs-form").innerHTML = `<div><span class="rs-rot">Quarto</span><div class="rs-quartos" id="rs-quartos" role="group" aria-label="Quarto">${QT.itens.map((q, i) =>
+        `<button type="button" data-q="${i}" aria-pressed="${i === 0}">${esc(q.nome)}</button>`).join("")}</div></div>
+      <div class="rs-datas"><label><span class="rs-rot">Entrada</span><input type="date" id="rs-ent"></label><label><span class="rs-rot">Saída</span><input type="date" id="rs-sai"></label></div>
+      <div>
+        <div class="rs-cont"><span>Adultos</span><div class="rs-step" data-k="ad"><button type="button" data-d="-1" aria-label="Um adulto a menos">−</button><output>2</output><button type="button" data-d="1" aria-label="Um adulto a mais">+</button></div></div>
+        <div class="rs-cont"><span>Crianças<small>${esc(RS.criancaRotulo || "De 6 a 11 anos. Até 5 anos não paga.")}</small></span><div class="rs-step" data-k="cr"><button type="button" data-d="-1" aria-label="Uma criança a menos">−</button><output>0</output><button type="button" data-d="1" aria-label="Uma criança a mais">+</button></div></div>
+      </div>
+      ${PET ? `<label class="rs-pet"><input type="checkbox" id="rs-pet"><span>${esc(PET.rotulo || "Vou levar meu pet")}${PET.obs ? `<small>${esc(PET.obs)}</small>` : ""}</span></label>` : ""}`;
+    const ent = $("rs-ent"), sai = $("rs-sai");
+    ent.min = iso(hoje);
+    const calcula = () => {
+      const q = QT.itens[st.q], oq = (q.artigo || "o") + " " + q.nome, Oq = oq[0].toUpperCase() + oq.slice(1);
+      ent.value = st.ent; sai.value = st.sai; sai.min = iso(soma(deIso(st.ent), 1));
+      $("rs-quartos").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.q === st.q));
+      $("rs-form").querySelectorAll(".rs-step").forEach(s => s.querySelector("output").textContent = st[s.dataset.k]);
+      const d0 = deIso(st.ent), d1 = deIso(st.sai), noites = [];
+      if (d0 && d1) for (let d = new Date(d0); d < d1 && noites.length < 60; d = soma(d, 1)) noites.push(d);
+      if (!noites.length) { $("rs-res").innerHTML = `<span class="rs-sua">${esc(RS.rotuloResumo || "Sua estadia")}</span><h3>${esc(q.nome)}</h3><p class="rs-vazio">Escolha uma data de saída depois da entrada.</p>`; return; }
+      const linhas = noites.map(d => { const [t, fer] = tipoNoite(d); return { d, t, fer, v: q.diarias[t] || q.diarias.alta || q.diarias.fds || q.diarias.semana }; });
+      const n = noites.length, base = q.base || 2;
+      const extras = [];
+      const adX = Math.max(0, st.ad - base);
+      if (adX && RS.extraAdulto) extras.push([`${adX} ${adX > 1 ? "adultos" : "adulto"} a mais`, adX * RS.extraAdulto * n]);
+      if (st.cr && RS.extraCrianca) extras.push([`${st.cr} ${st.cr > 1 ? "crianças" : "criança"}`, st.cr * RS.extraCrianca * n]);
+      if (st.pet && PET && PET.valor) extras.push(["Pet", PET.valor * n]);
+      const total = linhas.reduce((s, l) => s + l.v, 0) + extras.reduce((s, x) => s + x[1], 0);
+      const pessoas = st.ad + st.cr;
+      const pTxt = `${st.ad} ${st.ad > 1 ? "adultos" : "adulto"}${st.cr ? ` e ${st.cr} ${st.cr > 1 ? "crianças" : "criança"}` : ""}`;
+      const nTxt = `${n} ${n > 1 ? "noites" : "noite"}`;
+      const alertas = [];
+      if (pessoas > q.capacidade) { const maior = QT.itens.filter(x => x.capacidade >= pessoas).map(x => (x.artigo || "o") + " " + x.nome); alertas.push(`${Oq} é pra até ${q.capacidade} pessoas.${maior.length ? ` Pra ${pessoas}, o ideal é ${maior.join(" ou ")}.` : ""}`); }
+      const fers = [...new Set(linhas.filter(l => l.fer).map(l => l.fer))];
+      fers.forEach(f => { if (f.minimo && linhas.filter(l => l.fer === f).length < f.minimo) alertas.push(`${f.nome}: pacote mínimo de ${f.minimo} noites.`); });
+      if (st.pet && !q.pet) { const com = QT.itens.filter(x => x.pet).map(x => x.nome); alertas.push(`${Oq} não recebe pet.${com.length ? ` Recebem pet: ${com.join(" e ")}.` : ""}`); }
+      const msg = (RS.mensagem || "Olá, vim pelo site da {nome}. Quero consultar {quarto} de {entrada} a {saida} ({noites}), {pessoas}{pet}. Pelo site deu {total}. Tem disponível?")
+        .replace(/\{nome\}/g, C.nome).replace(/\{quarto\}/g, oq).replace(/\{entrada\}/g, dia(d0)).replace(/\{saida\}/g, dia(d1))
+        .replace(/\{noites\}/g, nTxt).replace(/\{pessoas\}/g, pTxt).replace(/\{pet\}/g, st.pet ? ", com um pet" : "").replace(/\{total\}/g, brl(total));
+      $("rs-res").innerHTML = `<span class="rs-sua">${esc(RS.rotuloResumo || "Sua estadia")}</span><h3>${esc(q.nome)}</h3>
+        <p class="rs-per">${dia(d0)} a ${dia(d1)}, ${nTxt}, ${pTxt}</p>
+        <ul class="rs-noites">${linhas.map(l => `<li><i class="t-${l.t}"></i><span>${dia(l.d)}<em>${esc(l.fer ? l.fer.nome : ROT[l.t])}</em></span><b>${brl(l.v)}</b></li>`).join("")}${extras.map(([k, v]) =>
+          `<li><i class="t-x"></i><span>${esc(k)}<em>${nTxt}</em></span><b>${brl(v)}</b></li>`).join("")}</ul>
+        <div class="rs-total"><span>${esc(RS.rotuloTotal || "Total estimado")}</span><b>${brl(total)}</b></div>
+        ${alertas.map(a => `<p class="rs-alerta">${esc(a)}</p>`).join("")}
+        <a class="btn" href="${C.whatsappLink || `https://wa.me/55${num(C.whatsapp)}?text=${encodeURIComponent(msg)}`}" target="_blank" rel="noopener">${I.wa}<span>${esc(RS.botao || "Consultar disponibilidade")}</span></a>
+        ${RS.aviso ? `<p class="rs-obs">${esc(RS.aviso)}</p>` : ""}`;
+    };
+    rsCalcula = calcula;
+    escolheQuarto = i => { st.q = i; calcula(); };
+    $("rs-quartos").addEventListener("click", e => { const b = e.target.closest("button"); if (b) escolheQuarto(+b.dataset.q); });
+    ent.addEventListener("change", () => { if (!ent.value) return; st.ent = ent.value; if (st.sai <= st.ent) st.sai = iso(soma(deIso(st.ent), 2)); calcula(); });
+    sai.addEventListener("change", () => { if (sai.value) st.sai = sai.value; calcula(); });
+    $("rs-form").addEventListener("click", e => {
+      const b = e.target.closest(".rs-step button"); if (!b) return;
+      const k = b.closest(".rs-step").dataset.k;
+      st[k] = Math.max(k === "ad" ? 1 : 0, Math.min(10, st[k] + +b.dataset.d)); calcula();
+    });
+    if (PET) $("rs-pet").addEventListener("change", e => { st.pet = e.target.checked; calcula(); });
+  }
+
   /* provador de esmalte: a cor entra por cima numa pincelada da esquerda pra direita */
   if (PV) {
     $("pv-titulo").textContent = PV.titulo;
@@ -1060,6 +1316,8 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   document.querySelectorAll(".js-wa").forEach(a => a.href = WA);
   document.querySelectorAll(".js-tel").forEach(a => a.href = TEL);
   if (C.semTelefone) { document.querySelectorAll(".js-tel").forEach(a => a.remove()); $("barra").style.gridTemplateColumns = "1fr"; }
+  /* a conta da reserva usa o ícone do WhatsApp (I), então a 1ª vez roda só aqui */
+  if (rsCalcula) rsCalcula();
 
   const hdr = $("hdr");
   const atualizaHdr = () => hdr.classList.toggle("solido", scrollY > 40);
@@ -1082,15 +1340,26 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
   let lenis = null;
   const abreFoto = i => abreObj(G.fotos[i]);
   if (CAT) $("cat-grade").addEventListener("click", e => { const f = e.target.closest(".cat-foto"); if (!f) return; const it = CAT_ITENS[+f.dataset.k]; abreObj({ img: it.img, legenda: `${it.codigo ? it.codigo + ", " : ""}${it.nome}${it.preco ? ", " + it.preco : ""}` }); });
-  const abreObj = g => { lbc.innerHTML = g.img ? img(g.img, g.legenda, 1200, 1500, true, "100vw") : ph(g.legenda); $("lb-leg").textContent = g.legenda; lb.classList.add("on"); document.body.style.overflow = "hidden"; lenis && lenis.stop(); };
-  const fechaFoto = () => { lb.classList.remove("on"); lbc.style.transform = ""; lbc.style.opacity = ""; document.body.style.overflow = ""; lenis && lenis.start(); };
+  /* lista (fotos de um quarto): setas, teclado e arrastar pro lado; foto solta continua como antes */
+  let lbLista = null, lbI = 0;
+  const mostraLb = () => { const g = lbLista[lbI]; lbc.innerHTML = img(g.img, g.legenda, 1600, 1200, true, "100vw"); $("lb-leg").textContent = `${lbI + 1} de ${lbLista.length}${g.legenda ? ", " + g.legenda : ""}`; };
+  const passaLb = d => { if (!lbLista) return; lbI = (lbI + d + lbLista.length) % lbLista.length; mostraLb(); };
+  const abreObj = g => { lbLista = null; lb.classList.remove("multi"); lbc.innerHTML = g.img ? img(g.img, g.legenda, 1200, 1500, true, "100vw") : ph(g.legenda); $("lb-leg").textContent = g.legenda; lb.classList.add("on"); document.body.style.overflow = "hidden"; lenis && lenis.stop(); };
+  const abreLista = (lista, i) => { lbLista = lista; lbI = i; mostraLb(); lb.classList.add("on", "multi"); document.body.style.overflow = "hidden"; lenis && lenis.stop(); };
+  const fechaFoto = () => { lb.classList.remove("on", "multi"); lbLista = null; lbc.style.transform = ""; lbc.style.opacity = ""; document.body.style.overflow = ""; lenis && lenis.start(); };
   $("g-lista").addEventListener("click", e => { const fig = e.target.closest("figure"); if (fig) abreFoto(+fig.dataset.i); });
+  if (QT) $("qt-lista").addEventListener("click", e => { const fig = e.target.closest(".qt-fotos figure"); if (!fig) return; const q = QT.itens[+fig.dataset.q]; abreLista(q.fotos.map(f => ({ img: f.img, legenda: f.legenda ? `${q.nome}, ${f.legenda}` : q.nome })), +fig.dataset.f); });
+  $("lb-ant").onclick = () => passaLb(-1); $("lb-prox").onclick = () => passaLb(1);
   $("lb-x").onclick = fechaFoto;
-  addEventListener("keydown", e => { if (e.key === "Escape") { fechaFoto(); abre(false); } });
-  let y0 = null;
-  lb.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener("keydown", e => { if (e.key === "Escape") { fechaFoto(); abre(false); } if (lbLista && lb.classList.contains("on") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) passaLb(e.key === "ArrowLeft" ? -1 : 1); });
+  let y0 = null, x0l = 0;
+  lb.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; x0l = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener("touchmove", e => { if (y0 === null) return; const dy = Math.max(0, e.touches[0].clientY - y0); lbc.style.transform = `translateY(${dy}px)`; lbc.style.opacity = 1 - dy / 400; }, { passive: true });
-  lb.addEventListener("touchend", e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (dy > 90) fechaFoto(); else { lbc.style.transform = ""; lbc.style.opacity = ""; } });
+  lb.addEventListener("touchend", e => {
+    if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0, dx = e.changedTouches[0].clientX - x0l; y0 = null;
+    if (lbLista && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { lbc.style.transform = ""; lbc.style.opacity = ""; passaLb(dx < 0 ? 1 : -1); return; }
+    if (dy > 90) fechaFoto(); else { lbc.style.transform = ""; lbc.style.opacity = ""; }
+  });
 
   /* trilho da jornada: muda quando o meio da tela entra na seção (funciona sem GSAP) */
   const ioJ = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) trilhoJ(+e.target.dataset.e); }), { rootMargin: "-50% 0px -50% 0px" });
