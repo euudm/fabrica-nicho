@@ -1442,7 +1442,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajustaMarca);
     ajustaMarca();
   } else {
-    $("logo").innerHTML = `${esc(C.nome)}<small>${esc(C.complemento)}</small>`;
+    $("logo").innerHTML = `${esc(C.nomeCurto || C.nome)}<small>${esc(C.complemento)}</small>`;
     $("h-marca").remove();
   }
   const links = C.menu.map(([h,t]) => `<a href="${h}">${esc(t)}</a>`).join("");
@@ -1641,7 +1641,7 @@ footer{background:var(--escuro);color:#8F8B83;padding:22px 0 28px;font-size:.95r
       <div class="rs-datas"><label><span class="rs-rot">Entrada</span><input type="date" id="rs-ent"></label><label><span class="rs-rot">Saída</span><input type="date" id="rs-sai"></label></div>
       <div>
         <div class="rs-cont"><span>Adultos</span><div class="rs-step" data-k="ad"><button type="button" data-d="-1" aria-label="Um adulto a menos">−</button><output>2</output><button type="button" data-d="1" aria-label="Um adulto a mais">+</button></div></div>
-        <div class="rs-cont"><span>Crianças<small>${esc(RS.criancaRotulo || "De 6 a 11 anos. Até 5 anos não paga.")}</small></span><div class="rs-step" data-k="cr"><button type="button" data-d="-1" aria-label="Uma criança a menos">−</button><output>0</output><button type="button" data-d="1" aria-label="Uma criança a mais">+</button></div></div>
+        ${RS.semCrianca ? "" : `<div class="rs-cont"><span>Crianças<small>${esc(RS.criancaRotulo || "De 6 a 11 anos. Até 5 anos não paga.")}</small></span><div class="rs-step" data-k="cr"><button type="button" data-d="-1" aria-label="Uma criança a menos">−</button><output>0</output><button type="button" data-d="1" aria-label="Uma criança a mais">+</button></div></div>`}
       </div>
       ${PET ? `<label class="rs-pet"><input type="checkbox" id="rs-pet"><span>${esc(PET.rotulo || "Vou levar meu pet")}${PET.obs ? `<small>${esc(PET.obs)}</small>` : ""}</span></label>` : ""}`;
     const ent = $("rs-ent"), sai = $("rs-sai");
